@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: CLI and --json self-test
         run: bash scripts/cli-json-selftest.sh
@@ -49,6 +51,20 @@ jobs:
           if [ ! -s dist/release-notes.md ]; then
             echo "Release v$tag" > dist/release-notes.md
           fi
+          prev_tag="$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)"
+          if [ -n "$prev_tag" ]; then
+            range="${prev_tag}..${GITHUB_REF_NAME}"
+            heading="### Commits since ${prev_tag}"
+          else
+            range="${GITHUB_REF_NAME}"
+            heading="### Commits"
+          fi
+          {
+            echo ""
+            echo "$heading"
+            git log --no-merges --pretty=format:'- %s (%h)' "$range"
+            echo ""
+          } >> dist/release-notes.md
           cat dist/release-notes.md
 
       - name: Attach release assets
