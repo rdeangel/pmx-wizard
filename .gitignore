@@ -1,0 +1,38 @@
+# Environment files
+.env
+.env.full
+
+# Generated cloud-init files
+user-data.yaml
+network-config.yaml
+meta-data.yaml
+*.yaml.tmp
+
+# Build artifacts and ISOs
+dist/
+*.iso
+
+# Logs and temporary files
+debug_logs/
+*.log
+*.tmp
+temp_*
+
+# Backups
+*.backup
+*.bak
+*~
+
+# IDE and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Local and private directories
+internal/
+.tierwyn/
+.worktrees/
+.superpowers/

@@ -1,0 +1,82 @@
+# ============================================================================
+# Advanced Network Template: IPv6-Only Server
+# ============================================================================
+#
+# Description:
+#   This template provides IPv6-only networking with static IP address
+#   using a placeholder variable for dynamic IP assignment.
+#   DHCPv4 is enabled as fallback for initial connectivity.
+#
+# Placeholders:
+#   ${IPV6_ADDRESS}   - IPv6 address (e.g., 2001:db8::100)
+#
+# Static Configuration:
+#   - IPv6 Gateway: 2001:db8::1
+#   - DNS: Google IPv6 (2001:4860:4860::8888) and Cloudflare IPv6
+#   - MTU: 1500
+#   - DHCPv4: Enabled (fallback only)
+#
+# Usage Examples:
+#
+#   1. Wizard Mode:
+#      - Select "Use network template" → "advanced" → "ipv6-only-server"
+#      - Provide IPv6 when prompted
+#
+#   2. CLI Mode (Single VM):
+#      ./pmx-wizard.sh \
+#          --vmid 100 \
+#          --vmname app-01 \
+#          --network-template-type advanced \
+#          --network-template-name ipv6-only-server \
+#          --ipv6-address 2001:db8::100
+#
+#   3. Wizard Batch Deployment:
+#      - Main Menu → Batch VM Deployment → Create from template
+#      - Select template with this network template
+#      - Choose "Yes" for IP incrementation
+#      - Enter starting IPv6: 2001:db8::100
+#
+#   4. CLI Batch Deployment:
+#      for i in {0..4}; do
+#          ./pmx-wizard.sh \
+#              --vmid $((400+i)) \
+#              --vmname "app-$((i+1))" \
+#              --network-template-type advanced \
+#              --network-template-name ipv6-only-server \
+#              --ipv6-address "2001:db8::$((100+i))"
+#      done
+#
+# Use Cases:
+#   - IPv6-only networks
+#   - Modern cloud environments
+#   - Testing IPv6 deployments
+#   - Future-proof infrastructure
+#
+# Customization:
+#   - Change gateway: Edit gateway6 line
+#   - Change DNS: Edit nameservers.addresses section
+#   - Change prefix: Edit /64 in addresses section
+#   - Disable DHCPv4: Set dhcp4 to false
+#
+# ============================================================================
+
+version: 2
+ethernets:
+  primary-interface:
+    match:
+      name: "en*"
+    addresses:
+      - ${IPV6_ADDRESS}/64
+    gateway6: 2001:db8::1
+    nameservers:
+      addresses:
+        - 2001:4860:4860::8888
+        - 2001:4860:4860::8844
+        - 2606:4700:4700::1111
+        - 2606:4700:4700::1001
+      search:
+        - ipv6.example.com
+    dhcp4: true   # Fallback for initial connectivity
+    dhcp6: false
+    mtu: 1500
+

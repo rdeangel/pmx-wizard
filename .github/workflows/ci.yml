@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Syntax check (bash -n)
+        run: |
+          for f in pmx-wizard.sh lib/*.sh build.sh scripts/install.sh; do
+            bash -n "$f"
+          done
+
+      - name: Build standalone bundle
+        run: ./build.sh
+
+      - name: Bundle reports version
+        run: |
+          out="$(bash dist/pmx-wizard.sh --version)"
+          echo "$out"
+          case "$out" in
+            pmx-wizard\ *) ;; # expected: "pmx-wizard <semver>"
+            *) echo "unexpected --version output: $out" >&2; exit 1 ;;
+          esac
+
+      # jq is preinstalled on ubuntu-latest; the script fails with a clear message if it is missing
+      - name: CLI and --json self-test
+        run: bash scripts/cli-json-selftest.sh
+
+      - name: Wizard UI self-test
+        run: bash scripts/ui-selftest.sh
+
+      - name: Shellcheck (advisory)
+        continue-on-error: true
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
+          shellcheck -x --severity=error pmx-wizard.sh lib/*.sh build.sh scripts/install.sh
+
+      - name: Check relative doc links
+        run: |
+          fail=0
+          while IFS= read -r -d '' md; do
+            dir="$(dirname "$md")"
+            # extract target paths from ](path) links, skip URLs and anchors
+            grep -oE '\]\(([^)#]+)' "$md" | sed 's/^](//' | while IFS= read -r link; do
+              case "$link" in
+                http://*|https://*|mailto:*|file://*) continue ;;
+              esac
+              if [ ! -e "$dir/$link" ]; then
+                echo "BROKEN: $md -> $link"
+                exit 1
+              fi
+            done || fail=1
+          done < <(find . -name .git -prune -o -name .keleon -prune -o -name internal -prune -o -name '*.md' -print0)
+          exit "$fail"

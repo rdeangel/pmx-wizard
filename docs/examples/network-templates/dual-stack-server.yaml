@@ -1,0 +1,109 @@
+# ============================================================================
+# Advanced Network Template: Dual-Stack Server (IPv4 + IPv6)
+# ============================================================================
+#
+# Description:
+#   This template provides both IPv4 and IPv6 networking with IPv4 address
+#   addresses using placeholder variables for dynamic IP assignment.
+#
+# Placeholders:
+#   ${IPV4_ADDRESS}     - IPv4 address (e.g., 192.168.1.100)
+#   ${IPV6_ADDRESS}   - IPv6 address (e.g., 2001:db8::100)
+#   ${IPV4_PREFIX}    - IPv4 subnet prefix (e.g., 24, 16, 8)
+#   ${IPV6_PREFIX}    - IPv6 subnet prefix (e.g., 64, 48, 56)
+#   ${IPV4_GATEWAY}        - IPv4 gateway (e.g., 192.168.1.1)
+#   ${IPV6_GATEWAY}   - IPv6 gateway (e.g., 2001:db8::1)
+#
+# Configuration:
+#   - DNS: Google (8.8.8.8, 2001:4860:4860::8888) and Cloudflare (1.1.1.1)
+#   - MTU: 1500
+#
+# Usage Examples:
+#
+#   1. Wizard Mode:
+#      - Select "Use network template" → "advanced" → "dual-stack-server"
+#      - Provide IPv4 and IPv6 when prompted
+#
+#   2. CLI Mode (Single VM):
+#      ./pmx-wizard.sh \
+#          --vmid 100 \
+#          --vmname web-01 \
+#          --network-template-type advanced \
+#          --network-template-name dual-stack-server \
+#          --ipv4-address 192.168.1.100 \
+#          --ipv6-address 2001:db8::100 \
+#          --ipv4-prefix 24 \
+#          --ipv6-prefix 64 \
+#          --ipv4-gateway 192.168.1.1 \
+#          --ipv6-gateway 2001:db8::1
+#
+#   3. Wizard Batch Deployment:
+#      - Main Menu → Batch VM Deployment → Create from template
+#      - Select template with this network template
+#      - Choose "Yes" for IP incrementation
+#      - Enter starting IPs: 192.168.1.100 and 2001:db8::100
+#
+#   4. CLI Batch Deployment (same subnet):
+#      for i in {0..4}; do
+#          ./pmx-wizard.sh \
+#              --vmid $((200+i)) \
+#              --vmname "web-$((i+1))" \
+#              --network-template-type advanced \
+#              --network-template-name dual-stack-server \
+#              --ipv4-address "192.168.1.$((100+i))" \
+#              --ipv6-address "2001:db8::$((100+i))" \
+#              --ipv4-prefix 24 \
+#              --ipv6-prefix 64 \
+#              --ipv4-gateway 192.168.1.1 \
+#              --ipv6-gateway 2001:db8::1
+#      done
+#
+#   5. CLI Batch Deployment (different subnets with different prefixes):
+#      # Subnet 1: 192.168.1.0/24
+#      ./pmx-wizard.sh --vmid 300 --vmname app-01 \
+#          --network-template-type advanced --network-template-name dual-stack-server \
+#          --ipv4-address 192.168.1.10 --ipv4-prefix 24 --ipv4-gateway 192.168.1.1 \
+#          --ipv6-address 2001:db8:1::10 --ipv6-prefix 64 --ipv6-gateway 2001:db8:1::1
+#
+#      # Subnet 2: 10.0.0.0/16
+#      ./pmx-wizard.sh --vmid 301 --vmname app-02 \
+#          --network-template-type advanced --network-template-name dual-stack-server \
+#          --ipv4-address 10.0.0.10 --ipv4-prefix 16 --ipv4-gateway 10.0.0.1 \
+#          --ipv6-address 2001:db8:2::10 --ipv6-prefix 48 --ipv6-gateway 2001:db8:2::1
+#
+#      # Subnet 3: 172.16.0.0/12
+#      ./pmx-wizard.sh --vmid 302 --vmname app-03 \
+#          --network-template-type advanced --network-template-name dual-stack-server \
+#          --ipv4-address 172.16.0.10 --ipv4-prefix 12 --ipv4-gateway 172.16.0.1 \
+#          --ipv6-address 2001:db8:3::10 --ipv6-prefix 56 --ipv6-gateway 2001:db8:3::1
+#
+# Customization:
+#   - Change gateways: Use --ipv4-gateway and --ipv6-gateway parameters
+#   - Change DNS: Edit nameservers.addresses section in template
+#   - Change prefix: Use --ipv4-prefix and --ipv6-prefix parameters
+#   - Add search domain: Edit nameservers.search section in template
+#
+# ============================================================================
+
+version: 2
+ethernets:
+  primary-interface:
+    match:
+      name: "en*"
+    addresses:
+      - ${IPV4_ADDRESS}/${IPV4_PREFIX}
+      - ${IPV6_ADDRESS}/${IPV6_PREFIX}
+    gateway4: ${IPV4_GATEWAY}
+    gateway6: ${IPV6_GATEWAY}
+    nameservers:
+      addresses:
+        - 8.8.8.8
+        - 2001:4860:4860::8888
+        - 1.1.1.1
+        - 2606:4700:4700::1111
+      search:
+        - example.com
+    dhcp4: false
+    dhcp6: false
+    mtu: 1500
+

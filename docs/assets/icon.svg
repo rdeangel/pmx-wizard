@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PMX Wizard">
+  <!-- P monogram: stem + pointed prompt-chevron bowl, VM cube in the counter -->
+  <style>
+    .ink { fill: #1e1f24; } .line { stroke: #1e1f24; }
+    @media (prefers-color-scheme: dark) { .ink { fill: #e8e6e3; } .line { stroke: #e8e6e3; } }
+  </style>
+  <path fill="#f2a33a" fill-rule="evenodd"
+        d="M190,88 H300 L376,208 L300,328 H190 Z M190,142 V274 H270 L312,208 L270,142 Z"/>
+  <rect class="ink" x="136" y="88" width="64" height="336"/>
+  <g class="line" fill="none" stroke-width="10" stroke-linejoin="miter">
+    <polygon points="250,174 278,190 278,226 250,242 222,226 222,190"/>
+    <path d="M222,190 L250,206 L278,190 M250,206 V242"/>
+  </g>
+</svg>

@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: CLI and --json self-test
+        run: bash scripts/cli-json-selftest.sh
+
+      - name: Wizard UI self-test
+        run: bash scripts/ui-selftest.sh
+
+      - name: Build standalone bundle
+        run: ./build.sh
+
+      - name: Sanity-check bundle version matches tag
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          out="$(bash dist/pmx-wizard.sh --version | awk '{print $2}')"
+          echo "tag=$tag bundle=$out"
+          [ "$tag" = "$out" ] || {
+            echo "Tag v$tag does not match bundle version $out (bump PMXWIZ_VERSION in lib/constants.sh)" >&2
+            exit 1
+          }
+
+      - name: Generate checksums
+        run: |
+          cp skills/pmx-wizard/SKILL.md dist/pmx-wizard-SKILL.md
+          cd dist
+          sha256sum pmx-wizard.sh pmx-wizard-SKILL.md > SHA256SUMS
+
+      - name: Attach release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/pmx-wizard.sh
+            dist/pmx-wizard-SKILL.md
+            dist/SHA256SUMS
+          generate_release_notes: true

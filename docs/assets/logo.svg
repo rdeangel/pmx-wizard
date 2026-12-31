@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 400" role="img" aria-label="PMX Wizard">
+  <!-- Geometric block wordmark: PMX over ">WIZARD" -->
+  <style>
+    .ink { fill: #1e1f24; }
+    @media (prefers-color-scheme: dark) { .ink { fill: #e8e6e3; } }
+  </style>
+  <!-- P: stem + pointed prompt-chevron bowl -->
+  <path class="ink" fill-rule="evenodd"
+        d="M60,60 H150 L196,114 L150,168 H96 V220 H60 Z M96,94 V134 H134 L151,114 L134,94 Z"/>
+  <!-- M -->
+  <path class="ink" d="M230,60 H266 L310,118 L354,60 H390 V220 H354 V116 L310,172 L266,116 V220 H230 Z"/>
+  <!-- X -->
+  <g fill="#f2a33a">
+    <polygon points="430,60 474,60 590,220 546,220"/>
+    <polygon points="546,60 590,60 474,220 430,220"/>
+  </g>
+  <!-- >WIZARD (glyphs drawn at 80 cap height, scaled to span PMX) -->
+  <g transform="translate(60,258) scale(1.06)">
+    <polygon fill="#f2a33a" points="0,0 20,0 42,40 20,80 0,80 22,40"/>
+    <g class="ink">
+      <path transform="translate(-210,0)" d="M268,0 H286 V62 H297 V30 H315 V62 H326 V0 H344 V80 H268 Z"/>
+      <rect x="158" y="0" width="18" height="80"/>
+      <path transform="translate(-190,0)" d="M390,0 H446 V18 L412,62 H446 V80 H390 V62 L424,18 H390 Z"/>
+      <path transform="translate(-180,0)" fill-rule="evenodd"
+            d="M460,0 H516 V80 H498 V50 H478 V80 H460 Z M478,18 V32 H498 V18 Z"/>
+      <path transform="translate(-170,0)" fill-rule="evenodd"
+            d="M530,0 H586 V46 H572 L590,80 H570 L553,46 H548 V80 H530 Z M548,18 V28 H568 V18 Z"/>
+      <path transform="translate(-160,0)" fill-rule="evenodd"
+            d="M604,0 H646 L660,14 V66 L646,80 H604 Z M622,18 V62 H642 V18 Z"/>
+    </g>
+  </g>
+</svg>

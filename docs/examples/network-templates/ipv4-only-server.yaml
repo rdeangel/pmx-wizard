@@ -1,0 +1,81 @@
+# ============================================================================
+# Advanced Network Template: IPv4-Only Server
+# ============================================================================
+#
+# Description:
+#   This template provides IPv4-only networking with static IP address
+#   using a placeholder variable for dynamic IP assignment.
+#
+# Placeholders:
+#   ${IPV4_ADDRESS}     - IPv4 address (e.g., 192.168.1.100)
+#
+# Static Configuration:
+#   - IPv4 Gateway: 192.168.1.1
+#   - DNS: Google (8.8.8.8, 8.8.4.4) and Cloudflare (1.1.1.1, 1.0.0.1)
+#   - MTU: 1500
+#   - DHCPv6: Disabled
+#
+# Usage Examples:
+#
+#   1. Wizard Mode:
+#      - Select "Use network template" → "advanced" → "ipv4-only-server"
+#      - Provide IPv4 when prompted
+#
+#   2. CLI Mode (Single VM):
+#      ./pmx-wizard.sh \
+#          --vmid 100 \
+#          --vmname db-01 \
+#          --network-template-type advanced \
+#          --network-template-name ipv4-only-server \
+#          --ipv4-address 10.0.0.10
+#
+#   3. Wizard Batch Deployment:
+#      - Main Menu → Batch VM Deployment → Create from template
+#      - Select template with this network template
+#      - Choose "Yes" for IP incrementation
+#      - Enter starting IP: 10.0.0.10
+#
+#   4. CLI Batch Deployment:
+#      for i in {0..9}; do
+#          ./pmx-wizard.sh \
+#              --vmid $((300+i)) \
+#              --vmname "db-$((i+1))" \
+#              --network-template-type advanced \
+#              --network-template-name ipv4-only-server \
+#              --ipv4-address "10.0.0.$((10+i))"
+#      done
+#
+# Use Cases:
+#   - Database servers (IPv4-only networks)
+#   - Legacy applications
+#   - Internal services
+#   - Development environments
+#
+# Customization:
+#   - Change gateway: Edit gateway4 line
+#   - Change DNS: Edit nameservers.addresses section
+#   - Change prefix: Edit /24 in addresses section
+#   - Add VLAN: Add vlan section (see cloud-init docs)
+#
+# ============================================================================
+
+version: 2
+ethernets:
+  primary-interface:
+    match:
+      name: "en*"
+    addresses:
+      - ${IPV4_ADDRESS}/24
+    gateway4: 192.168.1.1
+    nameservers:
+      addresses:
+        - 8.8.8.8
+        - 8.8.4.4
+        - 1.1.1.1
+        - 1.0.0.1
+      search:
+        - local
+    dhcp4: false
+    dhcp6: false
+    mtu: 1500
+

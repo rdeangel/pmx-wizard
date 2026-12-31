@@ -1,0 +1,94 @@
+# ============================================================================
+# Advanced Network Template: Kubernetes Node
+# ============================================================================
+#
+# Description:
+#   This template is optimized for Kubernetes cluster nodes with IPv4
+#   networking and cluster-specific DNS configuration.
+#
+# Placeholders:
+#   ${IPV4_ADDRESS}     - IPv4 address (e.g., 10.0.0.10)
+#   ${IPV4_PREFIX}         - IPv4 subnet prefix (e.g., 24, 16, 8)
+#   ${IPV4_GATEWAY}        - IPv4 gateway (e.g., 10.0.0.1)
+#
+# Configuration:
+#   - DNS: 8.8.8.8, 8.8.4.4 (external), cluster.local search domain
+#   - MTU: 1500 (adjust for your network)
+#   - DHCPv4/v6: Disabled
+#
+# Usage Examples:
+#
+#   1. Deploy Kubernetes Master Nodes (same subnet):
+#      for i in {0..2}; do
+#          ./pmx-wizard.sh \
+#              --vmid $((500+i)) \
+#              --vmname "k8s-master-$((i+1))" \
+#              --network-template-type advanced \
+#              --network-template-name kubernetes-node \
+#              --ipv4-address "10.0.0.$((10+i))" \
+#              --ipv4-prefix 24 \
+#              --ipv4-gateway 10.0.0.1 \
+#              --ram 8192 \
+#              --cpucores 4
+#      done
+#
+#   2. Deploy Kubernetes Worker Nodes (different subnet):
+#      for i in {0..9}; do
+#          ./pmx-wizard.sh \
+#              --vmid $((510+i)) \
+#              --vmname "k8s-worker-$((i+1))" \
+#              --network-template-type advanced \
+#              --network-template-name kubernetes-node \
+#              --ipv4-address "10.1.0.$((20+i))" \
+#              --ipv4-prefix 16 \
+#              --ipv4-gateway 10.1.0.1 \
+#              --ram 16384 \
+#              --cpucores 8
+#      done
+#
+#   3. Wizard Batch Deployment:
+#      - Main Menu → Batch VM Deployment → Create from template
+#      - Select template with this network template
+#      - Choose "Yes" for IP incrementation
+#      - Enter starting IP: 10.0.0.10
+#      - Deploy 3 masters, then repeat for 10 workers
+#
+# Network Requirements for Kubernetes:
+#   - Static IPs for all nodes (required for cluster stability)
+#   - Low latency network (same subnet recommended)
+#   - MTU 1500 or higher (adjust for overlay networks)
+#   - DNS resolution for cluster.local domain
+#
+# Post-Deployment:
+#   1. Install Kubernetes (kubeadm, k3s, or RKE)
+#   2. Configure CNI plugin (Calico, Flannel, etc.)
+#   3. Join nodes to cluster
+#   4. Verify network connectivity between nodes
+#
+# Customization:
+#   - Change subnet: Edit IP addresses and gateway
+#   - Change MTU: Adjust for jumbo frames or overlay networks
+#   - Add DNS: Include internal DNS servers
+#   - Change search domain: Edit nameservers.search section
+#
+# ============================================================================
+
+version: 2
+ethernets:
+  primary-interface:
+    match:
+      name: "en*"
+    addresses:
+      - ${IPV4_ADDRESS}/${IPV4_PREFIX}
+    gateway4: ${IPV4_GATEWAY}
+    nameservers:
+      addresses:
+        - 8.8.8.8
+        - 8.8.4.4
+      search:
+        - cluster.local
+        - svc.cluster.local
+    dhcp4: false
+    dhcp6: false
+    mtu: 1500
+
