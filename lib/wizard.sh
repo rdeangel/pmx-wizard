@@ -1292,7 +1292,7 @@ show_welcome() {
             local config_date=$(stat -c %y "$CONFIG_FILE" 2>/dev/null | cut -d' ' -f1)
             config_status="Last saved: $config_date"
         fi
-        choice=$(ui_menu "PMX Wizard v0.1.0 for Proxmox" "Welcome to PMX Wizard, a Cloud-init Manager for Proxmox\n\nSystem Info: $system_info\nConfig Status: $config_status\n\nChoose an option:" 1 "🚀 Create new VM configuration" 2 "📁 Load saved configuration" 3 "⚡ Create VM from template (direct)" 4 "📋 Template Management" 5 "📦 Batch VM Deployment" 6 "🖥️  Manage Existing VMs/LXCs" 7 "🔧 Check system requirements" 8 "🔗 Configure Proxmox connection" 9 "📊 Show system information" 10 "🔍 Debug & Logging" 11 "💾 Save current config" 12 "📋 Show CLI command" 13 "❓ Show help" 14 "🎨 Wizard UI (now: $UI_BACKEND)" 15 "🚪 Exit")
+        choice=$(ui_menu "PMX Wizard v0.1.1 for Proxmox" "Welcome to PMX Wizard, a Cloud-init Manager for Proxmox\n\nSystem Info: $system_info\nConfig Status: $config_status\n\nChoose an option:" 1 "🚀 Create new VM configuration" 2 "📁 Load saved configuration" 3 "⚡ Create VM from template (direct)" 4 "📋 Template Management" 5 "📦 Batch VM Deployment" 6 "🖥️  Manage Existing VMs/LXCs" 7 "🔧 Check system requirements" 8 "🔗 Configure Proxmox connection" 9 "📊 Show system information" 10 "🔍 Debug & Logging" 11 "💾 Save current config" 12 "📋 Show CLI command" 13 "❓ Show help" 14 "🎨 Wizard UI (now: $UI_BACKEND)" 15 "🚪 Exit")
 
         local exit_code=$?
         rm -f "$temp_file"
@@ -1644,11 +1644,11 @@ show_system_information() {
 # Enhanced help dialog with navigation information
 show_help_dialog() {
     local help_choice
-    help_choice=$(ui_menu "Help - PMX Wizard v0.1.0 for Proxmox" "Choose help topic:" 1 "📖 General Help & Features" 2 "🔗 Connection & Setup Guide" 3 "🚀 Quick Start Guide" 4 "🔧 Troubleshooting" 5 "📚 Advanced Features" 6 "🛠️  Create Environment Config" 7 "🔄 Check for updates")
+    help_choice=$(ui_menu "Help - PMX Wizard v0.1.1 for Proxmox" "Choose help topic:" 1 "📖 General Help & Features" 2 "🔗 Connection & Setup Guide" 3 "🚀 Quick Start Guide" 4 "🔧 Troubleshooting" 5 "📚 Advanced Features" 6 "🛠️  Create Environment Config" 7 "🔄 Check for updates")
 
     case $help_choice in
         1)
-            ui_msg "General Help & Features" " 🧙‍♂️ PMX Wizard v0.1.0 for Proxmox
+            ui_msg "General Help & Features" " 🧙‍♂️ PMX Wizard v0.1.1 for Proxmox
 Interactive Cloud-Init VM Creation & Management Tool
 
 ⚠️  DISCLAIMER:

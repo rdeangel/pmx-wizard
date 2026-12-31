@@ -8,7 +8,7 @@
 #### SOFTWARE PACKAGE REQUIREMENTS TO RUN THIS SCRIPT ON PROXMOX ####
 
 # Configuration file for saving/loading settings
-PMXWIZ_VERSION="0.1.0"
+PMXWIZ_VERSION="0.1.1"
 # ponytail: one-shot rename migration; delete after 1.0
 if [[ -d "$HOME/.pmxcli-wizard" && ! -e "$HOME/.pmx-wizard" ]]; then
     mv "$HOME/.pmxcli-wizard" "$HOME/.pmx-wizard" \

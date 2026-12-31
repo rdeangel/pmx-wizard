@@ -110,7 +110,7 @@ main() {
 
     # (stdout redirection for --json mode is performed at the start of main)
 
-    echo "🚀 PMX Wizard v0.1.0 for Proxmox"
+    echo "🚀 PMX Wizard v0.1.1 for Proxmox"
     echo "=============================================="
 
     # Show debug status if enabled
@@ -120,7 +120,7 @@ main() {
     fi
 
     # Initialize logging
-    info_log "Starting PMX Wizard v0.1.0 for Proxmox"
+    info_log "Starting PMX Wizard v0.1.1 for Proxmox"
     debug_log "Command line arguments processed"
     debug_log "Debug enabled: $DEBUG_ENABLED, File debug: $DEBUG_FILE_ENABLED"
 

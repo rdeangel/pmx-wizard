@@ -1,6 +1,6 @@
 # Image Catalog and --image-id Parameter Guide
 
-**PMX Wizard v0.1.0**
+**PMX Wizard v0.1.1**
 
 ---
 
