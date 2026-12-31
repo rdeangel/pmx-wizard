@@ -109,7 +109,7 @@ install_from_remote() {
     log "Downloading $REPO ($tag)"
     local tmp
     tmp="$(mktemp -d)"
-    trap 'rm -rf "$tmp"' EXIT
+    trap 'rm -rf "${tmp:-}"' EXIT
     curl -fsSL "$REPO/archive/$tag.tar.gz" | tar -xz -C "$tmp"
     local src
     src="$(find "$tmp" -maxdepth 1 -type d -name 'pmx-wizard-*' | head -n1)"
